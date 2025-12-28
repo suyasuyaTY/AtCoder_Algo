@@ -1,31 +1,20 @@
-# ダブリング
+#include <cassert>
+#include <vector>
 
-## できること
-体の要素数が $N$ 個あって1回移動した時にどの要素に到達するのか定まっているとき、「 $K$ 個先の要素を求めるのに $O(K)$ かかる」ような状況において、
-
-- 前処理： $O(N \log K)$
-- クエリ： $O(\log K)$
-
-で行うことができるアルゴリズム。
-
-## ライブラリ
-
-### 通常
-```cpp
 class Doubling {
  private:
   int n;
   int log_k;
-  vector<vector<int>> dp;
+  std::vector<std::vector<int>> dp;
 
  public:
-  Doubling(const vector<int> &next_nodes, long long max_steps) {
+  Doubling(const std::vector<int> &next_nodes, long long max_steps) {
     n = ssize(next_nodes);
 
     log_k = 1;
     while ((1LL << log_k) <= max_steps) log_k++;
 
-    dp.assign(log_k, vector<int>(n, -1));
+    dp.assign(log_k, std::vector<int>(n, -1));
 
     for (int i = 0; i < n; i++) {
       dp[0][i] = next_nodes[i];
@@ -50,4 +39,3 @@ class Doubling {
     return now;
   }
 };
-```
