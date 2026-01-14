@@ -1,8 +1,7 @@
-# 素数の関するライブラリ
+#include <vector>
 
-## エラトステネスの篩
+using pii = std::pair<int, int>;
 
-```cpp
 struct Eratosthenes {
   std::vector<bool> isprime;
   std::vector<int> primes;     // 素数リスト
@@ -32,8 +31,8 @@ struct Eratosthenes {
   }
 
   // 高速素因数分解 (計算量: O(log x))
-  vector<pii> factorize(int n) const {
-    vector<pii> res;
+  std::vector<pii> factorize(int n) const {
+    std::vector<pii> res;
     while (n > 1) {
       int p = minfactor[n], ex = 0;
       while (minfactor[n] == p) {
@@ -46,8 +45,8 @@ struct Eratosthenes {
   }
 
   // 高速素因数分解 (計算量: O(log x))
-  vector<int> factorize_flat(int n) const {
-    vector<int> res;
+  std::vector<int> factorize_flat(int n) const {
+    std::vector<int> res;
     while (n > 1) {
       res.push_back(minfactor[n]);
       n /= minfactor[n];
@@ -56,8 +55,8 @@ struct Eratosthenes {
   }
 
   // 高速約数列挙（計算量: O(\sigma(n))）
-  vector<int> divsors(int n) {
-    vector<int> res({1});
+  std::vector<int> divsors(int n) {
+    std::vector<int> res({1});
 
     auto pf = factorize(n);
 
@@ -75,4 +74,3 @@ struct Eratosthenes {
     return res;
   }
 };
-```
