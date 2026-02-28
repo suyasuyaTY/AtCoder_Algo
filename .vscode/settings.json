@@ -1,4 +1,19 @@
 {
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false,
+    "cpp": false,
+    "astro": true,
+    "tailwindcss": true,
+    "rust": true,
+    "latex": true,
+    "bibtex": true,
+    "jsonc": true,
+    "typescript": true,
+    "dotenv": true
+  },
   "C_Cpp.clang_format_path": "/usr/bin/clang-format",
   "C_Cpp.clang_format_style": "file",
   "C_Cpp.default.cppStandard": "c++23",
