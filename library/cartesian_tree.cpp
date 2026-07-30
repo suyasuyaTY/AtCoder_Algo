@@ -4,10 +4,15 @@
 
 using namespace std;
 
+// 最小 Cartesian Tree の構築(a[par] <= a[child])
+// - g[v]: 頂点 v の子頂点
+// - root: 木の根
+//
+
 // https://nyaannyaan.github.io/library/tree/cartesian-tree.hpp.html
 // return value : pair<graph, root>
 template <typename T>
-pair<vector<vector<int>>, int> CartesianTree(vector<T> &a) {
+pair<vector<vector<int>>, int> CartesianTree(vector<T>& a) {
   int N = (int)a.size();
   vector<vector<int>> g(N);
   vector<int> p(N, -1), st;
@@ -30,4 +35,32 @@ pair<vector<vector<int>>, int> CartesianTree(vector<T> &a) {
       root = i;
   }
   return make_pair(g, root);
+}
+
+// Cartesian Tree における頂点 v の部分木が対応する配列上の閉区間
+template <typename T>
+pair<vector<int>, vector<int>> CartesianTreeIntervals(vector<T>& a) {
+  int N = (int)a.size();
+
+  if (N == 0) {
+    return {{}, {}};
+  }
+
+  auto [g, root] = CartesianTree(a);
+
+  vector<int> L(N), R(N);
+
+  auto dfs = [&](auto self, int v) -> void {
+    L[v] = R[v] = v;
+
+    for (int child : g[v]) {
+      self(self, child);
+      L[v] = min(L[v], L[child]);
+      R[v] = max(R[v], R[child]);
+    }
+  };
+
+  dfs(dfs, root);
+
+  return {L, R};
 }

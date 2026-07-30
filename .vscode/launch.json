@@ -12,7 +12,12 @@
       "args": [],
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
-      "environment": [],
+      "environment": [
+         {
+          "name": "DEBUGINFOD_URLS",
+          "value": ""
+        }
+      ],
       "externalConsole": false,
       "MIMode": "gdb",
       "miDebuggerPath": "/usr/bin/gdb",
@@ -29,8 +34,18 @@
           "description": "逆アセンブリ フレーバーを Intel に設定",
           "text": "-gdb-set disassembly-flavor intel",
           "ignoreFailures": true
+        },
+        {
+          "description": "Disable debuginfod prompt",
+          "text": "set debuginfod enabled off",
+          "ignoreFailures": true
         }
-      ]
+      ],
+      "logging": {
+  "engineLogging": true,
+  "trace": true,
+  "traceResponse": true
+}
     }
   ]
 }
