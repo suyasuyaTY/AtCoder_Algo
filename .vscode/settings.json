@@ -5,6 +5,7 @@
     "markdown": false,
     "scminput": false,
     "cpp": false,
+    "python": false,
     "astro": true,
     "tailwindcss": true,
     "rust": true,

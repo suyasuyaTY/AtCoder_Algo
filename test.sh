@@ -8,7 +8,7 @@ g++ -std=gnu++23 -O2 -Wall -Wextra -I ./ac-library main.cpp -o main
 g++ -std=gnu++23 -O2 -Wall -Wextra -I ./ac-library naive.cpp -o naive
 
 for ((i=1;;i++)); do
-    python3 generate.py > testcase/input.txt
+    python3 testcase/generate.py > testcase/input.txt
     ./main < testcase/input.txt > testcase/main.txt
     ./naive < testcase/input.txt > testcase/naive.txt
 

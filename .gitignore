@@ -3,4 +3,6 @@ problem.out
 problem.in
 
 ## テストケース
-/testcase/
+/testcase/*
+!/testcase/README.md
+!/testcase/generate.py
