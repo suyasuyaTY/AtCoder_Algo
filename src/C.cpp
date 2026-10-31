@@ -33,6 +33,8 @@ void No() { cout << "No\n"; }
 void flushf() { cout << flush; }
 void line_break() { cout << '\n'; }
 
+// https://github.com/suyasuyaTY/algorithm_note
+
 int main() {
   cin.tie(nullptr);
   ios_base::sync_with_stdio(false);
