@@ -36,7 +36,7 @@ void line_break() { cout << '\n'; }
 void solve() {
 }
 
-// https://github.com/suyasuyaTY/algorithm_note
+// https://algo.suyasuyaty.com/
 
 int main() {
   cin.tie(nullptr);

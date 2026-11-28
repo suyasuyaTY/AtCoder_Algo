@@ -33,7 +33,7 @@ void No() { cout << "No\n"; }
 void flushf() { cout << flush; }
 void line_break() { cout << '\n'; }
 
-// https://github.com/suyasuyaTY/algorithm_note
+// https://algo.suyasuyaty.com/
 
 int main() {
   cin.tie(nullptr);
