@@ -1,29 +1,46 @@
 {
   "version": "2.0.0",
   "tasks": [
-      {
-          "label": "build",
-          "type": "shell",
-          "command": "/usr/bin/g++",
-          "args": [
-              "-std=gnu++2b",
-              "-Wall",
-              "-Wextra",
-              "-mtune=native",
-              "-march=native",
-              "-fsanitize=undefined,address",
-              "-O0",
-              "-g",
-              "-DONLINE_JUDGE",
-              "-I${workspaceFolder}/ac-library",
-              "-o",
-              "'${workspaceFolder}/problem.out'",
-              "'${file}'",
-          ],
-          "group": {
-              "kind": "build",
-              "isDefault": true
-          }
+    {
+      "label": "build-debug",
+      "type": "shell",
+      "command": "/usr/bin/g++",
+      "args": [
+        "-std=gnu++23",
+        "-Wall",
+        "-Wextra",
+        "-fsanitize=undefined,address",
+        "-O0",
+        "-g",
+        "-I${workspaceFolder}/ac-library",
+        "-o",
+        "${workspaceFolder}/problem.out",
+        "${file}"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
       },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "build-atcoder",
+      "type": "shell",
+      "command": "/usr/bin/g++",
+      "args": [
+        "-std=gnu++23",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-march=native",
+        "-DATCODER",
+        "-DONLINE_JUDGE",
+        "-I${workspaceFolder}/ac-library",
+        "-o",
+        "${workspaceFolder}/problem.out",
+        "${file}"
+      ],
+      "problemMatcher": "$gcc"
+    }
   ]
 }
